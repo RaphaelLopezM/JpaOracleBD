@@ -11,27 +11,27 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.oracle.hr.entities.RegionEntity;
 import com.oracle.hr.repositories.RegionRepository;
+import com.oracle.hr.service.RegionService;
 
 @RestController
 @RequestMapping("api/regions")
 public class RegionController {
 
-    private final RegionRepository regionRepository;
+    private final RegionService regionService;
 
-    public RegionController(RegionRepository regionRepository) {
-        this.regionRepository = regionRepository;
+    public RegionController(RegionService regionService) {
+        this.regionService = regionService;
     }
 
     @GetMapping("/")
     public List<RegionEntity> getAllRegion(){
-        return regionRepository.findAll();
+        return regionService.findAll();
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<RegionEntity> getRegionById(@PathVariable int id){
-        Optional<RegionEntity> regionOptional = regionRepository.findById(id);
-        return regionOptional.map(ResponseEntity::ok)
-                            .orElseGet(() -> ResponseEntity.notFound().build());
+        RegionEntity regionEntity = regionService.findById(id);
+        return ResponseEntity.ok(regionEntity);
     }
 
 
