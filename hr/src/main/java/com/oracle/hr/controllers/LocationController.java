@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.oracle.hr.entities.LocationEntity;
 import com.oracle.hr.repositories.LocationRepository;
+import com.oracle.hr.service.LocationService;
+
 import org.springframework.web.bind.annotation.GetMapping;
 
 
@@ -17,22 +19,20 @@ import org.springframework.web.bind.annotation.GetMapping;
 @RequestMapping("api/locations")
 public class LocationController {
 
-    private final LocationRepository locationRepository;
+    private final LocationService locationService;
 
-    public LocationController(LocationRepository locationRepository) {
-        this.locationRepository = locationRepository;
+    public LocationController(LocationService locationService) {
+        this.locationService = locationService;
     }
 
     @GetMapping
     public List<LocationEntity> getAllLocations(){ 
-        return locationRepository.findAll();
+        return locationService.findAll();
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<LocationEntity> getLocationById(@PathVariable int id){ 
-        Optional<LocationEntity> locationOptional = locationRepository.findById(id);
-        return locationOptional.map(ResponseEntity::ok)
-                                .orElseGet(() -> ResponseEntity.notFound().build());
+        LocationEntity locationEntity = locationService.findLocationById(id);
+        return ResponseEntity.ok(locationEntity);
     }
-
 }
